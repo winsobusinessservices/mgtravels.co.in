@@ -8,9 +8,9 @@ const officeCards = [
   {
     city: "Bangalore",
     type: "Head Office",
-    address: `No.42/8,43 4th Floor, MG Arcade,
+    address: `SY 137, Kithaganur Bidarahalli Main Rd,
 Cheemasandra, Hirandahalli,
-Immadihalli Whitefield, Bangalore - 560066`,
+Bengaluru, Karnataka 560049`,
     phone: "+91 90361 92226",
     highlight: true
   },
@@ -111,7 +111,7 @@ export const Contact: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground">Call us directly</p>
-                  <p className="font-bold">+91 90361 92226 / +91 63628 66154</p>
+                  <p className="font-bold">+91 90361 92226</p>
                 </div>
               </a>
 

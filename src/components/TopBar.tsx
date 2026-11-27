@@ -16,7 +16,7 @@ export const TopBar: React.FC = () => {
         </a>
       </div>
       <div className="flex items-center gap-4 mt-2 sm:mt-0">
-        <div className="flex gap-3">
+        {/* <div className="flex gap-3">
           <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-secondary transition-colors" aria-label="LinkedIn">
             <Linkedin size={16} />
           </a>
@@ -26,7 +26,7 @@ export const TopBar: React.FC = () => {
           <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-secondary transition-colors" aria-label="Instagram">
             <Instagram size={16} />
           </a>
-        </div>
+        </div> */}
         <button
           onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
           className="bg-secondary text-secondary-foreground px-4 py-1 text-xs font-bold rounded-sm hover:bg-secondary/90 transition-colors cursor-pointer"
