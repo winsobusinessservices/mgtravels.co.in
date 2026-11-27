@@ -70,9 +70,9 @@ export const About: React.FC = () => {
           transition={{ delay: 0.1 }}
         >
           {[
-            { value: "20+", label: "Years of Trust" },
-            { value: "1000+", label: "Corporate Clients" },
-            { value: "4000+", label: "Fleet Vehicles" },
+            { value: "5+", label: "Years of Trust" },
+            { value: "900+", label: "Corporate Clients" },
+            { value: "1000+", label: "Fleet Vehicles" },
             { value: "20+", label: "Cities Covered" }
           ].map((item, idx) => (
             <motion.div

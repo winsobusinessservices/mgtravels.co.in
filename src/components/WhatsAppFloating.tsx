@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageCircle, FileText } from "lucide-react";
+import { FileText, MessageCircleMore } from "lucide-react";
 
 const waNumber = "919036192226";
 
@@ -27,7 +27,7 @@ export const WhatsAppFloating: React.FC = () => {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
-        <MessageCircle size={26} />
+        <MessageCircleMore size={26} />
         <AnimatePresence>
           {hovered && (
             <motion.span
