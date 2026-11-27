@@ -1,74 +1,134 @@
 import React from "react";
-import { Users, Car, Plane, Calendar, Bus, Zap, ArrowRight } from "lucide-react";
-import { services } from "../data/siteData";
+import { motion } from "framer-motion";
+import { Users, Plane, Car, Calendar, Factory, GraduationCap, Truck, Zap, ArrowRight } from "lucide-react";
 
-const iconMap: Record<string, React.ReactNode> = {
-  Users: <Users className="w-6 h-6 text-amber-400" />,
-  Car: <Car className="w-6 h-6 text-amber-400" />,
-  Plane: <Plane className="w-6 h-6 text-amber-400" />,
-  Calendar: <Calendar className="w-6 h-6 text-amber-400" />,
-  Bus: <Bus className="w-6 h-6 text-amber-400" />,
-  Zap: <Zap className="w-6 h-6 text-amber-400" />,
-};
+const servicesList = [
+  {
+    title: "Corporate Employee Transport",
+    icon: Users,
+    desc: "End-to-end managed employee transportation with advanced routing and real-time tracking.",
+    gradient: "from-red-500 to-rose-700",
+    tag: "Most Popular"
+  },
+  {
+    title: "Airport Transfers",
+    icon: Plane,
+    desc: "Premium airport pick-up and drop services for executives and corporate guests.",
+    gradient: "from-blue-500 to-blue-700"
+  },
+  {
+    title: "Outstation Travel",
+    icon: Car,
+    desc: "Comfortable and safe inter-city travel solutions with verified, trained chauffeurs.",
+    gradient: "from-purple-500 to-purple-700"
+  },
+  {
+    title: "Event Transportation",
+    icon: Calendar,
+    desc: "Coordinated fleet management for corporate events, conferences, and offsites.",
+    gradient: "from-orange-500 to-orange-700"
+  },
+  {
+    title: "Industrial Transport",
+    icon: Factory,
+    desc: "Robust transport solutions for manufacturing and industrial facilities across India.",
+    gradient: "from-teal-500 to-teal-700"
+  },
+  {
+    title: "School & College",
+    icon: GraduationCap,
+    desc: "Safe, compliant, and GPS-enabled transport for educational institutions.",
+    gradient: "from-green-500 to-green-700"
+  },
+  {
+    title: "Fleet Outsourcing",
+    icon: Truck,
+    desc: "Complete vehicle and driver management outsourcing for large enterprises.",
+    gradient: "from-yellow-500 to-yellow-700"
+  },
+  {
+    title: "Electric Mobility",
+    icon: Zap,
+    desc: "Eco-friendly EV fleet solutions to help achieve corporate sustainability targets.",
+    gradient: "from-emerald-500 to-emerald-700",
+    tag: "Green Fleet"
+  }
+];
+
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 export const Services: React.FC = () => {
   return (
-    <section id="services" className="py-20 lg:py-28 bg-slate-900/60 text-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider mb-4">
-            Our Transport Solutions
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Comprehensive Corporate Mobility Services
-          </h2>
-          <p className="mt-4 text-slate-400 text-base">
-            From round-the-clock 24/7 employee commutes to high-profile executive car rentals, we provide customized, SLA-backed fleet services.
+    <section id="services" className="py-24 bg-gray-50 relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-primary via-secondary to-primary" />
+      <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/5 rounded-full pointer-events-none" />
+
+      <div className="container mx-auto px-6">
+        <motion.div className="text-center max-w-3xl mx-auto mb-16" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <span className="inline-flex items-center gap-2 text-primary font-bold text-sm mb-4 tracking-wider uppercase">
+            <span className="w-2 h-2 rounded-full bg-primary" />
+            What We Offer
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">Our Services</h2>
+          <div className="w-20 h-1 bg-secondary mx-auto mb-6" />
+          <p className="text-lg text-muted-foreground">
+            Comprehensive mobility solutions tailored for enterprise needs, delivered with precision, safety, and care.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service) => (
-            <div
-              key={service.id}
-              className="bg-slate-950 border border-slate-800/90 rounded-2xl p-7 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between"
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {servicesList.map((srv) => (
+            <motion.div
+              key={srv.title}
+              className="bg-white p-7 rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1.5 transition-all group flex flex-col relative overflow-hidden"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
             >
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
-                  {iconMap[service.icon] || <Car className="w-6 h-6 text-amber-400" />}
-                </div>
-                <h3 className="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
-                  {service.title}
-                </h3>
-                <p className="mt-3 text-sm text-slate-400 leading-relaxed">
-                  {service.description}
-                </p>
-
-                <ul className="mt-5 space-y-2 border-t border-slate-850 pt-4">
-                  {service.features.map((feat, idx) => (
-                    <li key={idx} className="flex items-center gap-2 text-xs text-slate-300">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
+              {srv.tag && (
+                <span className="absolute top-4 right-4 bg-secondary text-primary text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                  {srv.tag}
+                </span>
+              )}
+              <div className={`w-16 h-16 bg-gradient-to-br ${srv.gradient} text-white rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                <srv.icon size={30} />
               </div>
-
-              <div className="mt-6 pt-4 border-t border-slate-900">
-                <a
-                  href="#booking"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors"
-                >
-                  <span>Inquire for {service.title}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
+              <h3 className="text-lg font-bold text-primary mb-3">{srv.title}</h3>
+              <p className="text-muted-foreground text-sm mb-6 flex-1 leading-relaxed">{srv.desc}</p>
+              <button
+                onClick={() => scrollToSection("booking-widget")}
+                className="flex items-center gap-2 text-primary font-semibold text-sm hover:text-accent transition-colors group/btn"
+              >
+                Get a Quote
+                <ArrowRight size={16} className="group-hover/btn:translate-x-1 transition-transform" />
+              </button>
+            </motion.div>
           ))}
         </div>
+
+        <motion.div
+          className="mt-14 bg-primary rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <div>
+            <h3 className="text-2xl font-bold text-white mb-1">Not Sure Which Service You Need?</h3>
+            <p className="text-white/70">Talk to our corporate mobility experts — we'll design a custom solution for your organisation.</p>
+          </div>
+          <a
+            href={`https://wa.me/919036192226?text=${encodeURIComponent("Hi! I'd like to discuss corporate transportation services from MG Travels.")}`}
+            target="_blank"
+            rel="noreferrer"
+            className="flex-shrink-0 bg-secondary text-primary font-bold px-8 py-4 rounded-xl hover:bg-secondary/90 transition-all hover:-translate-y-0.5 shadow-lg whitespace-nowrap"
+          >
+            Talk to an Expert →
+          </a>
+        </motion.div>
       </div>
     </section>
   );
 };
-
 export default Services;

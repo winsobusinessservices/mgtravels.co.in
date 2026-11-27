@@ -1,112 +1,143 @@
 import React from "react";
-import { Phone, Mail, MapPin, ArrowUp } from "lucide-react";
-import { companyInfo, navLinks, services } from "../data/siteData";
+import { motion } from "framer-motion";
+import { MapPin, Phone, Mail, Facebook, Instagram, Linkedin } from "lucide-react";
+
+const logoImg = "/assets/mg-travels-logo-nobg-DnP-1mbd.png";
+const waNumber = "919036192226";
+
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+const footerLinks = [
+  { label: "Home", id: "home" },
+  { label: "About Us", id: "about" },
+  { label: "Our Services", id: "services" },
+  { label: "Our Fleet", id: "fleet" },
+  { label: "Pan India", id: "locations" },
+  { label: "Join MG Travels", id: "careers" },
+  { label: "Contact Us", id: "contact" }
+];
 
 export const Footer: React.FC = () => {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
-    <footer className="bg-slate-950 text-slate-400 border-t border-slate-850 pt-16 pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Col 1 */}
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <img
-                src="/assets/mg-travels-logo-nobg-DnP-1mbd.png"
-                alt="MG Travels Logo"
-                className="h-10 w-auto object-contain"
-              />
-              <span className="text-xl font-extrabold text-white">MG TRAVELS</span>
-            </div>
-            <p className="text-xs leading-relaxed text-slate-400 mb-4">
-              MG Travels Fleet Management Pvt Ltd is India's leading corporate mobility provider offering technology-driven employee transit, premium corporate car rentals, and luxury coach deployments across 20+ cities.
-            </p>
-            <div className="text-xs text-amber-400 font-semibold">
-              ISO 9001:2015 & ISO 27001:2022 Certified
-            </div>
-          </div>
-
-          {/* Col 2 */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">
-              Quick Links
-            </h4>
-            <ul className="space-y-2 text-xs">
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <a href={link.href} className="hover:text-amber-400 transition-colors">
-                    {link.name}
+    <footer className="relative bg-primary text-white overflow-hidden">
+      <div className="relative z-10">
+        <div className="container mx-auto px-6 pt-16 pb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-10">
+            {/* Col 1 */}
+            <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+              <div className="bg-white rounded-xl p-3 inline-block mb-6 shadow-lg">
+                <img src={logoImg} alt="MG Travels Fleet Management Pvt Ltd" className="w-44 h-auto object-contain" />
+              </div>
+              <p className="text-white/80 mb-6 text-sm leading-relaxed max-w-md">
+                MG Travels Fleet Management Pvt Ltd is a Bangalore-based corporate mobility company offering employee transport, airport transfers, event transportation, and industrial employee commute solutions across Pan India since 2005.
+              </p>
+              <div className="mb-6">
+                <p className="text-white/60 text-sm font-semibold mb-3 tracking-wider uppercase">Follow Us :</p>
+                <div className="flex gap-3">
+                  <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="w-11 h-11 rounded-full border border-white/30 bg-white/10 hover:bg-white hover:text-primary transition-all flex items-center justify-center">
+                    <Facebook size={18} />
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3 */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">
-              Transport Solutions
-            </h4>
-            <ul className="space-y-2 text-xs">
-              {services.map((srv) => (
-                <li key={srv.id}>
-                  <a href="#services" className="hover:text-amber-400 transition-colors">
-                    {srv.title}
+                  <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="w-11 h-11 rounded-full border border-white/30 bg-white/10 hover:bg-white hover:text-primary transition-all flex items-center justify-center">
+                    <Instagram size={18} />
                   </a>
-                </li>
-              ))}
-            </ul>
+                  <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="w-11 h-11 rounded-full border border-white/30 bg-white/10 hover:bg-white hover:text-primary transition-all flex items-center justify-center">
+                    <Linkedin size={18} />
+                  </a>
+                </div>
+              </div>
+              <a
+                href={`https://wa.me/${waNumber}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-sm font-bold px-5 py-2.5 rounded-full transition-all shadow-md hover:-translate-y-0.5"
+              >
+                WhatsApp Us Now
+              </a>
+            </motion.div>
+
+            {/* Col 2: Navigation Links */}
+            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.1 }} className="md:pl-8">
+              <ul className="space-y-1">
+                {footerLinks.map((item, idx) => (
+                  <motion.li key={item.id} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.07 }}>
+                    <button
+                      onClick={() => scrollToSection(item.id)}
+                      className="flex items-center gap-3 text-white/80 hover:text-white font-medium text-base py-2.5 border-b border-white/10 w-full text-left group transition-all"
+                    >
+                      <span className="text-secondary group-hover:translate-x-1 transition-transform text-lg">→</span>
+                      {item.label}
+                    </button>
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.div>
           </div>
 
-          {/* Col 4 */}
-          <div>
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4">
-              Central Office
-            </h4>
-            <div className="space-y-3 text-xs leading-relaxed">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span>{companyInfo.address}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href={`tel:${companyInfo.phone.replace(/\s+/g, "")}`} className="hover:text-white">
-                  {companyInfo.phone}
-                </a>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href={`mailto:${companyInfo.email}`} className="hover:text-white">
-                  {companyInfo.email}
-                </a>
-              </div>
+          {/* Quick Contact Bar */}
+          <div className="border-t-2 border-white/20 pt-10 mb-8">
+            <div className="flex items-center gap-3 mb-7">
+              <div className="w-10 h-0.5 bg-secondary" />
+              <h4 className="text-xl font-bold text-white tracking-wide">Quick Contact</h4>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <motion.div className="flex items-start gap-4" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+                <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <MapPin size={22} />
+                </div>
+                <div>
+                  <p className="font-bold text-white mb-1">Address</p>
+                  <p className="text-white/70 text-sm leading-relaxed">
+                    SY 137, Kithaganur Bidarahalli Main Rd<br />
+                    Cheemasandra, Hirandahalli,<br />
+                    Bengaluru, Karnataka 560049
+                  </p>
+                </div>
+              </motion.div>
+
+              <motion.div className="flex items-start gap-4" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
+                <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Phone size={22} />
+                </div>
+                <div>
+                  <p className="font-bold text-white mb-1">Phone No.</p>
+                  <a href="tel:+919036192226" className="text-white/70 text-sm hover:text-secondary transition-colors block">
+                    +91 90361 92226
+                  </a>
+                  <a href="tel:+916362866154" className="text-white/70 text-sm hover:text-secondary transition-colors block">
+                    +91 63628 66154
+                  </a>
+                </div>
+              </motion.div>
+
+              <motion.div className="flex items-start gap-4" initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
+                <div className="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <Mail size={22} />
+                </div>
+                <div>
+                  <p className="font-bold text-white mb-1">Email</p>
+                  <a href="mailto:info@mgtravelsbangalore.in" className="text-white/70 text-sm hover:text-secondary transition-colors">
+                    info@mgtravelsbangalore.in
+                  </a>
+                </div>
+              </motion.div>
             </div>
           </div>
-        </div>
 
-        <div className="border-t border-slate-900 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
-          <div>
-            © {new Date().getFullYear()} {companyInfo.legalName}. All rights reserved.
-          </div>
-          <div className="flex items-center gap-6">
-            <a href="#about" className="hover:text-white">Privacy Policy</a>
-            <a href="#about" className="hover:text-white">Terms of Transport</a>
-            <a href="#about" className="hover:text-white">Statutory Disclosures</a>
-            <button
-              onClick={scrollToTop}
-              className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-amber-500/40 transition-colors"
-              aria-label="Back to Top"
-            >
-              <ArrowUp className="w-4 h-4" />
-            </button>
+          <div className="border-t border-white/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/50">
+            <p>© {new Date().getFullYear()} MG Travels Fleet Management Pvt Ltd. All Rights Reserved.</p>
+            <div className="flex gap-4">
+              {["Privacy Policy", "Terms & Conditions", "Cancellation Policy"].map((item) => (
+                <button key={item} onClick={() => scrollToSection("contact")} className="hover:text-white/80 transition-colors text-xs">
+                  {item}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
     </footer>
   );
 };
-
 export default Footer;

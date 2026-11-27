@@ -1,90 +1,97 @@
-import React, { useState } from "react";
-import { Menu, X, ArrowRight } from "lucide-react";
-import { navLinks, companyInfo } from "../data/siteData";
+import React, { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+
+const logoImg = "/assets/mg-travels-logo-nobg-DnP-1mbd.png";
+const navItems = [
+  { label: "Home", id: "home" },
+  { label: "About", id: "about" },
+  { label: "Services", id: "services" },
+  { label: "Fleet", id: "fleet" },
+  { label: "Technology", id: "technology" },
+  { label: "Clients", id: "clients" },
+  { label: "Locations", id: "locations" },
+  { label: "Careers", id: "careers" },
+  { label: "Contact", id: "contact" }
+];
+
+function scrollToSection(id: string) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 export const Navbar: React.FC = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <a href="#hero" className="flex items-center gap-3 group">
-            <img
-              src="/assets/mg-travels-logo-nobg-DnP-1mbd.png"
-              alt="MG Travels Logo"
-              className="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="flex flex-col">
-              <span className="text-xl font-extrabold tracking-tight text-white group-hover:text-amber-400 transition-colors">
-                MG TRAVELS
-              </span>
-              <span className="text-[10px] tracking-wider uppercase text-slate-400 font-medium">
-                Fleet Management Pvt Ltd
-              </span>
-            </div>
-          </a>
+    <header className={`sticky top-0 z-40 w-full transition-all duration-300 ${scrolled ? "bg-white shadow-md py-2" : "bg-transparent py-4"}`}>
+      <div className="container mx-auto px-6 flex justify-between items-center">
+        <button onClick={() => scrollToSection("home")} aria-label="Go to top" className="flex-shrink-0">
+          <img
+            src={logoImg}
+            alt="MG Travels Fleet Management Pvt Ltd"
+            className={`h-14 md:h-16 w-auto object-contain transition-all duration-300 ${scrolled ? "" : "brightness-0 invert"}`}
+          />
+        </button>
 
-          <nav className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium text-slate-200 hover:text-amber-400 transition-colors"
-              >
-                {link.name}
-              </a>
+        <nav className="hidden lg:flex items-center gap-6">
+          <ul className="flex items-center gap-5">
+            {navItems.map(({ label, id }) => (
+              <li key={id}>
+                <button
+                  onClick={() => scrollToSection(id)}
+                  className={`text-sm font-semibold transition-colors hover:text-secondary ${scrolled ? "text-primary" : "text-white drop-shadow"}`}
+                >
+                  {label}
+                </button>
+              </li>
             ))}
-          </nav>
+          </ul>
+          <button
+            onClick={() => scrollToSection("booking-widget")}
+            className="bg-primary text-white px-6 py-2.5 rounded font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all text-sm hover:bg-accent border border-primary"
+          >
+            Book Transport
+          </button>
+        </nav>
 
-          <div className="hidden lg:flex items-center gap-4">
-            <a
-              href="#booking"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold px-5 py-2.5 rounded-lg shadow-lg shadow-amber-500/20 hover:shadow-amber-500/30 transition-all transform hover:-translate-y-0.5 text-sm"
-            >
-              <span>Book Transport</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-
-          <div className="lg:hidden flex items-center">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="text-slate-300 hover:text-white p-2 rounded-lg"
-              aria-label="Toggle Navigation Menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
+        <button className="lg:hidden p-1" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">
+          {mobileOpen ? <X size={26} className="text-primary" /> : <Menu size={26} className={scrolled ? "text-primary" : "text-white"} />}
+        </button>
       </div>
 
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-slate-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 rounded-md text-base font-medium text-slate-200 hover:text-amber-400 hover:bg-slate-800/60"
+      {mobileOpen && (
+        <div className="lg:hidden absolute top-full left-0 w-full bg-white shadow-2xl flex flex-col py-4 px-6 border-t border-gray-100 z-50">
+          {navItems.map(({ label, id }) => (
+            <button
+              key={id}
+              className="py-3 border-b border-gray-100 text-primary font-medium text-left hover:text-secondary transition-colors"
+              onClick={() => {
+                setMobileOpen(false);
+                scrollToSection(id);
+              }}
             >
-              {link.name}
-            </a>
+              {label}
+            </button>
           ))}
-          <div className="pt-2">
-            <a
-              href="#booking"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-3 rounded-lg text-sm"
-            >
-              <span>Book Transport</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
+          <button
+            className="mt-5 bg-primary text-white px-6 py-3 rounded font-bold text-center shadow hover:bg-accent transition-all"
+            onClick={() => {
+              setMobileOpen(false);
+              scrollToSection("booking-widget");
+            }}
+          >
+            Book Transport
+          </button>
         </div>
       )}
     </header>
   );
 };
-
 export default Navbar;
